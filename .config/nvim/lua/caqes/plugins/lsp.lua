@@ -42,6 +42,11 @@ return {
             vim.keymap.set("i", "<C-h>", function() vim.lsp.buf.signature_help() end, opts)
         end)
 
+        -- jdtls itself requires Java 25+ to run; system default JDK is older
+        vim.lsp.config('jdtls', {
+            cmd_env = { JAVA_HOME = '/opt/homebrew/opt/openjdk@25' },
+        })
+
         -- Mason setup
         require('mason').setup({})
         require('mason-lspconfig').setup({
@@ -50,6 +55,7 @@ return {
                 'ruff',
                 'ts_ls',
                 'lua_ls',
+                'jdtls',
             },
             handlers = {
                 lsp_zero.default_setup,

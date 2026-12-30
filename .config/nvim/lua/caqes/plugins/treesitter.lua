@@ -11,6 +11,7 @@ return {
                 "gitcommit",
                 "html",
                 "ini",
+                "java",
                 "javascript",
                 "jsdoc",
                 "json",
@@ -72,6 +73,31 @@ return {
                 zindex = 20, -- The Z-index of the context window
                 on_attach = nil, -- (fun(buf: integer): boolean) return false to disable attaching
             }
+
+            local tsc = require("treesitter-context")
+            local group = vim.api.nvim_create_augroup("TSContextDiffview", { clear = true })
+            local restore = false
+
+            vim.api.nvim_create_autocmd("User", {
+                group = group,
+                pattern = "DiffviewViewEnter",
+                callback = function()
+                    restore = tsc.enabled()
+                    if restore then
+                        tsc.disable()
+                    end
+                end,
+            })
+
+            vim.api.nvim_create_autocmd("User", {
+                group = group,
+                pattern = "DiffviewViewLeave",
+                callback = function()
+                    if restore then
+                        tsc.enable()
+                    end
+                end,
+            })
         end
     }
 }

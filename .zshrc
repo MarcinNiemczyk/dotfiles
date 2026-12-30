@@ -2,6 +2,9 @@
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 export PATH="$HOME/.local/bin:$PATH"
 
+export JAVA_HOME="/opt/homebrew/opt/openjdk@25"
+export PATH="$JAVA_HOME/bin:$PATH"
+
 source <(fzf --zsh)
 bindkey -s ^f "tmux-sessionizer\n"
 
@@ -106,9 +109,11 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 export PYTHONIOENCODING=UTF-8
+export GITHUB_PERSONAL_ACCESS_TOKEN="$(gh auth token 2>/dev/null)"
 
 alias config='/usr/bin/git --git-dir=$HOME/.cfg/ --work-tree=$HOME'
 alias dbcal='mongosh "$MONGO_URI_CAL"'
+alias oc='opencode'
 
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
@@ -119,3 +124,7 @@ export PYENV_ROOT="$HOME/.pyenv"
 [[ -d $PYENV_ROOT/bin ]] && export PATH="$PYENV_ROOT/bin:$PATH"
 eval "$(pyenv init - zsh)"
 
+
+
+# Added by Antigravity CLI installer
+export PATH="/Users/mniemczyk/.local/bin:$PATH"
